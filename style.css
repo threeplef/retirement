@@ -1,0 +1,2132 @@
+/* =========================================
+   RETIREMENT WEBSITE
+   MOBILE FIRST / GALAXY Z FOLD7
+========================================= */
+
+:root {
+  --cream: #f5f1e9;
+  --cream-dark: #e9e2d6;
+  --paper: #fcfaf5;
+
+  --brown: #756858;
+  --brown-dark: #403b35;
+  --gray: #77736d;
+
+  --black: #252525;
+  --white: #faf8f3;
+
+  --line: rgba(80, 70, 60, 0.18);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+
+  background: var(--cream);
+  color: var(--brown-dark);
+
+  font-family: "Noto Sans KR", sans-serif;
+
+  font-size: 18px;
+  line-height: 1.9;
+
+  word-break: keep-all;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+button {
+  font-family: inherit;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--brown);
+  outline-offset: 5px;
+}
+
+/* =========================================
+   ONE SCREEN SCROLL
+========================================= */
+
+html {
+  scroll-snap-type: y mandatory;
+}
+
+body {
+  scroll-snap-type: y mandatory;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.hero,
+.story-section,
+.photo-section,
+.gratitude-section,
+.document-section,
+.new-chapter,
+.family-section,
+.final-section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* =========================================
+   LOADER
+========================================= */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--black);
+  color: var(--white);
+
+  transition:
+    opacity 1s ease,
+    visibility 1s ease;
+}
+
+.loader.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-inner {
+  text-align: center;
+}
+
+.loader-line {
+  display: block;
+
+  width: 90px;
+  height: 2px;
+
+  margin: 0 auto 25px;
+
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.loader p {
+  font-family: "Gowun Batang", serif;
+
+  font-size: 18px;
+  letter-spacing: 0.08em;
+}
+
+/* =========================================
+   MUSIC
+========================================= */
+
+.music-button {
+  position: fixed;
+
+  top: max(20px, env(safe-area-inset-top));
+  right: 20px;
+
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  min-width: 48px;
+  min-height: 48px;
+
+  padding: 10px 15px;
+
+  border: 1px solid rgba(80, 70, 60, 0.3);
+  border-radius: 100px;
+
+  background: rgba(245, 241, 233, 0.88);
+
+  backdrop-filter: blur(12px);
+
+  color: var(--brown-dark);
+
+  font-size: 11px;
+  letter-spacing: 0.12em;
+
+  cursor: pointer;
+}
+
+/* =========================================
+   COMMON
+========================================= */
+
+.container {
+  width: min(760px, calc(100% - 56px));
+
+  margin: 0 auto;
+}
+
+/*
+    핵심:
+    모든 일반 섹션을 최소 화면 높이로 확보
+*/
+
+.story-section,
+.document-section,
+.new-chapter,
+.family-section {
+  position: relative;
+
+  min-height: 100svh;
+
+  display: flex;
+  align-items: center;
+
+  padding: 90px 0 80px;
+}
+
+/* 내용이 너무 길어지는 경우
+   화면을 억지로 넘기지 않도록 */
+.section-inner {
+  width: 100%;
+}
+
+.section-number {
+  margin-bottom: 8px;
+
+  font-size: 13px;
+  line-height: 1;
+
+  letter-spacing: 0.25em;
+
+  color: #a69b8d;
+}
+
+.eyebrow {
+  margin-bottom: 28px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  letter-spacing: 0.2em;
+
+  color: #9a8c7b;
+}
+
+h2 {
+  font-family: "Gowun Batang", serif;
+
+  font-size: clamp(40px, 5vw, 64px);
+
+  font-weight: 400;
+
+  line-height: 1.5;
+
+  word-break: keep-all;
+}
+
+/* =========================================
+   REVEAL
+========================================= */
+
+.reveal {
+  opacity: 0;
+
+  transform: translateY(35px);
+
+  transition:
+    opacity 1s ease,
+    transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+  position: relative;
+
+  min-height: 100svh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 80px 28px calc(70px + env(safe-area-inset-bottom));
+
+  background:
+    linear-gradient(rgba(30, 27, 24, 0.38), rgba(30, 27, 24, 0.65)),
+    url("images/school.jpg") center / cover no-repeat;
+
+  color: white;
+
+  text-align: center;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+
+  width: min(760px, 100%);
+}
+
+.hero-date {
+  margin-bottom: 18px;
+
+  font-size: 14px;
+
+  letter-spacing: 0.25em;
+
+  opacity: 0.85;
+}
+
+.hero-line {
+  width: 55px;
+  height: 1px;
+
+  margin: 0 auto 24px;
+
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.hero-small {
+  margin-bottom: 28px;
+
+  font-size: 12px;
+
+  letter-spacing: 0.28em;
+
+  opacity: 0.8;
+}
+
+.hero h1 {
+  font-family: "Gowun Batang", serif;
+
+  /*
+       폴드 펼친 화면에서도 크게
+    */
+
+  font-size: clamp(48px, 7vw, 82px);
+
+  font-weight: 400;
+
+  line-height: 1.45;
+}
+
+.hero h1 em {
+  font-style: normal;
+
+  color: #ead8bd;
+}
+
+.hero-description {
+  margin-top: 32px;
+
+  font-size: 17px;
+
+  font-weight: 300;
+
+  line-height: 2;
+
+  word-break: keep-all;
+
+  opacity: 0.92;
+}
+
+.enter-button {
+  min-height: 54px;
+
+  margin-top: 42px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+
+  padding: 14px 28px;
+
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 100px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  color: white;
+
+  font-size: 16px;
+
+  cursor: pointer;
+}
+
+/* =========================================
+   HERO SCROLL
+========================================= */
+
+.hero-scroll {
+  position: absolute;
+
+  z-index: 3;
+
+  bottom: 25px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  font-size: 10px;
+
+  letter-spacing: 0.25em;
+
+  opacity: 0.7;
+}
+
+.hero-scroll i {
+  width: 1px;
+  height: 32px;
+
+  margin-top: 6px;
+
+  background: white;
+}
+
+/* =========================================
+   SECTION 01
+========================================= */
+
+.first-story {
+  background: var(--cream);
+
+  text-align: center;
+}
+
+.date-display {
+  width: min(580px, 100%);
+
+  margin: 50px auto 0;
+
+  padding: 35px 20px;
+
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.date-display .date-label {
+  display: block;
+
+  font-size: 12px;
+
+  letter-spacing: 0.25em;
+
+  color: #9c9182;
+}
+
+.date-display strong {
+  display: block;
+
+  margin: 8px 0;
+
+  font-family: "Gowun Batang", serif;
+
+  font-size: clamp(42px, 7vw, 65px);
+
+  font-weight: 400;
+
+  line-height: 1.4;
+}
+
+.date-display span:last-child {
+  font-size: 16px;
+
+  color: #817a72;
+}
+
+.story-copy {
+  margin-top: 45px;
+
+  font-family: "Gowun Batang", serif;
+
+  font-size: 20px;
+
+  line-height: 2;
+}
+
+.story-copy p {
+  margin-bottom: 20px;
+}
+
+.story-copy .emphasis {
+  margin-top: 35px;
+
+  font-size: clamp(26px, 4vw, 38px);
+
+  line-height: 1.65;
+
+  color: #655b50;
+}
+
+/* =========================================
+   PHOTO SECTION
+========================================= */
+
+.photo-section {
+  position: relative;
+
+  min-height: 100svh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 80px 28px;
+
+  overflow: hidden;
+
+  color: white;
+
+  text-align: center;
+}
+
+.photo-background {
+  position: absolute;
+
+  inset: -5%;
+
+  background:
+    linear-gradient(rgba(35, 30, 25, 0.46), rgba(35, 30, 25, 0.68)),
+    url("images/dad.jpg") center / cover no-repeat;
+}
+
+.photo-caption {
+  position: relative;
+  z-index: 2;
+
+  width: min(720px, 100%);
+}
+
+.photo-caption .eyebrow {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.photo-caption h2 {
+  color: white;
+}
+
+.photo-caption > p:last-child {
+  margin-top: 30px;
+
+  font-size: 17px;
+
+  line-height: 2;
+
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* =========================================
+   GRATITUDE
+========================================= */
+
+.gratitude-section {
+  background: #e9e2d6;
+
+  text-align: center;
+}
+
+.main-photo {
+  position: relative;
+
+  width: min(620px, 100%);
+
+  /*
+       기존보다 사진을 줄여서
+       한 화면에 글도 같이 들어오도록
+    */
+
+  height: min(42svh, 580px);
+
+  margin: 40px auto 0;
+
+  overflow: hidden;
+
+  background: #d9d1c4;
+}
+
+.main-photo img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.quote-block {
+  margin-top: 35px;
+
+  font-family: "Gowun Batang", serif;
+
+  font-size: 18px;
+
+  line-height: 1.9;
+}
+
+.quote-block strong {
+  display: block;
+
+  margin-top: 18px;
+
+  font-size: clamp(25px, 4vw, 38px);
+
+  font-weight: 400;
+
+  line-height: 1.6;
+}
+
+/* =========================================
+   DOCUMENT
+========================================= */
+
+.document-section {
+  background: #ded6ca;
+
+  text-align: center;
+}
+
+.official-document {
+  position: relative;
+
+  width: min(700px, 100%);
+
+  margin: 45px auto 0;
+
+  padding: 35px 42px;
+
+  background: var(--paper);
+
+  text-align: left;
+
+  box-shadow: 0 20px 60px rgba(40, 35, 30, 0.12);
+}
+
+.document-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding-bottom: 18px;
+
+  border-bottom: 2px solid #35322e;
+}
+
+.document-top span {
+  font-size: 17px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.15em;
+}
+
+.document-top small {
+  font-size: 13px;
+}
+
+.document-body {
+  padding: 22px 0;
+
+  border-bottom: 1px solid #ddd;
+}
+
+.document-row {
+  display: flex;
+
+  padding: 7px 0;
+
+  font-size: 16px;
+}
+
+.document-row span {
+  width: 110px;
+
+  color: #8a8278;
+}
+
+.document-row strong {
+  font-weight: 500;
+}
+
+.document-statement {
+  padding: 28px 0 15px;
+
+  text-align: center;
+
+  font-family: "Gowun Batang", serif;
+
+  font-size: 16px;
+}
+
+.document-statement strong {
+  display: block;
+
+  margin: 12px 0;
+
+  font-size: clamp(20px, 3vw, 28px);
+
+  line-height: 1.7;
+}
+
+.document-statement p {
+  color: #777;
+}
+
+.retirement-stamp {
+  position: absolute;
+
+  right: 30px;
+  bottom: 25px;
+
+  width: 72px;
+  height: 72px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid #9d5e54;
+  border-radius: 50%;
+
+  color: #9d5e54;
+
+  transform: rotate(-13deg);
+}
+
+.retirement-stamp span {
+  font-size: 9px;
+}
+
+.retirement-stamp strong {
+  font-size: 13px;
+}
+
+/* =========================================
+   NEW CHAPTER
+========================================= */
+
+.new-chapter {
+  background: var(--cream);
+
+  text-align: center;
+}
+
+.chapter-description {
+  margin-top: 18px;
+
+  font-size: 16px;
+
+  color: #777;
+}
+
+.role-list {
+  margin-top: 35px;
+
+  border-top: 1px solid var(--line);
+}
+
+.role-item {
+  display: grid;
+
+  grid-template-columns: 45px 1fr;
+
+  gap: 18px;
+
+  padding: 22px 0;
+
+  border-bottom: 1px solid var(--line);
+
+  text-align: left;
+}
+
+.role-item > span {
+  font-size: 12px;
+
+  color: #a49889;
+}
+
+.role-item h3 {
+  font-family: "Gowun Batang", serif;
+
+  font-size: 27px;
+
+  font-weight: 400;
+
+  line-height: 1.5;
+}
+
+.role-item p {
+  margin-top: 2px;
+
+  font-size: 15px;
+
+  line-height: 1.6;
+
+  color: #7b756d;
+}
+
+/* =========================================
+   FAMILY
+========================================= */
+
+.family-section {
+  background: #e7dfd2;
+
+  text-align: center;
+}
+
+.family-photo {
+  position: relative;
+
+  width: min(620px, 100%);
+
+  height: min(38svh, 500px);
+
+  margin: 40px auto 0;
+
+  overflow: hidden;
+
+  background: #d8d0c4;
+}
+
+.family-photo img {
+  height: 100%;
+  object-fit: cover;
+}
+
+/* =========================================
+   LETTER
+========================================= */
+
+.letter {
+  width: min(620px, 100%);
+
+  margin: 45px auto 0;
+
+  font-family: "Gowun Batang", serif;
+
+  font-size: 19px;
+
+  line-height: 2;
+
+  text-align: left;
+}
+
+.letter p {
+  margin-bottom: 18px;
+}
+
+.letter .big-letter {
+  margin: 25px 0;
+
+  font-size: clamp(25px, 4vw, 37px);
+
+  line-height: 1.65;
+
+  color: #5e554b;
+}
+
+.signature {
+  margin-top: 35px !important;
+
+  text-align: right;
+
+  font-size: 15px;
+
+  color: #777;
+}
+
+/* =========================================
+   FINAL
+========================================= */
+
+.final-section {
+  position: relative;
+
+  min-height: 100svh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 80px 28px calc(70px + env(safe-area-inset-bottom));
+
+  overflow: hidden;
+
+  background: var(--black);
+
+  color: white;
+
+  text-align: center;
+}
+
+.final-content {
+  width: min(720px, 100%);
+}
+
+.graduation-cap {
+  margin-bottom: 20px;
+
+  font-size: 65px;
+}
+
+.final-section .eyebrow {
+  color: #aaa49c;
+}
+
+.final-section h2 {
+  color: white;
+}
+
+.final-line {
+  width: 45px;
+  height: 1px;
+
+  margin: 30px auto;
+
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.final-text {
+  margin-top: 16px;
+
+  color: #c5c0b9;
+
+  font-size: 17px;
+
+  line-height: 1.9;
+}
+
+.final-text strong {
+  color: white;
+
+  font-family: "Gowun Batang", serif;
+
+  font-size: 25px;
+
+  font-weight: 400;
+}
+
+.celebrate-button {
+  min-height: 55px;
+
+  margin-top: 35px;
+
+  padding: 14px 28px;
+
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 100px;
+
+  background: transparent;
+
+  color: white;
+
+  font-size: 16px;
+
+  cursor: pointer;
+}
+
+.final-love {
+  margin-top: 35px;
+
+  font-family: "Gowun Batang", serif;
+
+  font-size: 28px;
+
+  opacity: 0;
+
+  transform: translateY(20px);
+
+  transition:
+    opacity 1.5s ease,
+    transform 1.5s ease;
+}
+
+.final-love.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.final-date {
+  margin-top: 35px;
+
+  font-size: 11px;
+
+  letter-spacing: 0.25em;
+
+  color: #777;
+}
+
+/* =========================================
+   CONFETTI
+========================================= */
+
+.confetti-container {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 9999;
+
+  pointer-events: none;
+
+  overflow: hidden;
+}
+
+.confetti {
+  position: absolute;
+
+  top: -20px;
+
+  width: 7px;
+  height: 14px;
+
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  from {
+    transform: translateY(-30px) rotate(0deg);
+  }
+
+  to {
+    transform: translateY(110vh) rotate(720deg);
+  }
+}
+
+/* =========================================
+   FOLD / LARGE MOBILE
+========================================= */
+
+/*
+   갤럭시 Z Fold7 펼친 화면처럼
+   가로 폭이 넓은 모바일 화면
+*/
+
+@media (min-width: 700px) and (max-width: 1000px) {
+  body {
+    font-size: 19px;
+  }
+
+  .container {
+    width: min(700px, calc(100% - 90px));
+  }
+
+  h2 {
+    font-size: 52px;
+  }
+
+  .story-section,
+  .document-section,
+  .new-chapter,
+  .family-section {
+    padding: 80px 0 70px;
+  }
+
+  .hero h1 {
+    font-size: 62px;
+  }
+
+  .hero-description {
+    font-size: 18px;
+  }
+
+  .main-photo {
+    height: 580px;
+  }
+
+  .family-photo {
+    height: 500px;
+  }
+
+  .letter {
+    font-size: 19px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 699px) {
+  body {
+    font-size: 17px;
+  }
+
+  .container {
+    width: calc(100% - 42px);
+  }
+
+  .story-section,
+  .document-section,
+  .new-chapter,
+  .family-section {
+    min-height: 100svh;
+
+    padding: 75px 0 65px;
+  }
+
+  .section-number {
+    font-size: 11px;
+  }
+
+  .eyebrow {
+    margin-bottom: 20px;
+
+    font-size: 10px;
+
+    letter-spacing: 0.17em;
+  }
+
+  h2 {
+    font-size: clamp(34px, 10vw, 48px);
+
+    line-height: 1.5;
+  }
+
+  /* HERO */
+
+  .hero {
+    padding: 70px 20px calc(65px + env(safe-area-inset-bottom));
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 11vw, 54px);
+
+    line-height: 1.5;
+  }
+
+  .hero-description {
+    margin-top: 25px;
+
+    font-size: 15px;
+
+    line-height: 1.9;
+  }
+
+  .hero-description br {
+    display: none;
+  }
+
+  .enter-button {
+    margin-top: 35px;
+
+    font-size: 14px;
+  }
+
+  /* DATE */
+
+  .date-display {
+    margin-top: 35px;
+
+    padding: 25px 10px;
+  }
+
+  .date-display strong {
+    font-size: 43px;
+  }
+
+  .date-display span:last-child {
+    font-size: 14px;
+  }
+
+  /* STORY */
+
+  .story-copy {
+    margin-top: 35px;
+
+    font-size: 17px;
+
+    line-height: 2;
+  }
+
+  .story-copy .emphasis {
+    margin-top: 25px;
+
+    font-size: 27px;
+  }
+
+  /* PHOTO */
+
+  .photo-section {
+    min-height: 100svh;
+
+    padding: 70px 20px;
+  }
+
+  .photo-caption > p:last-child {
+    font-size: 15px;
+  }
+
+  /* PHOTO */
+
+  .main-photo {
+    height: 34svh;
+
+    min-height: 230px;
+    max-height: 320px;
+
+    margin-top: 30px;
+  }
+
+  .quote-block {
+    margin-top: 25px;
+
+    font-size: 16px;
+  }
+
+  .quote-block strong {
+    margin-top: 12px;
+
+    font-size: 25px;
+  }
+
+  /* DOCUMENT */
+
+  .official-document {
+    margin-top: 30px;
+
+    padding: 27px 20px;
+  }
+
+  .document-top span {
+    font-size: 15px;
+  }
+
+  .document-top small {
+    font-size: 11px;
+  }
+
+  .document-row {
+    font-size: 14px;
+  }
+
+  .document-row span {
+    width: 80px;
+  }
+
+  .document-statement {
+    padding: 20px 0 10px;
+
+    font-size: 14px;
+  }
+
+  .document-statement strong {
+    font-size: 20px;
+  }
+
+  .retirement-stamp {
+    position: static;
+
+    width: 65px;
+    height: 65px;
+
+    margin: 12px auto 0;
+  }
+
+  /* ROLES */
+
+  .chapter-description {
+    font-size: 14px;
+  }
+
+  .role-list {
+    margin-top: 25px;
+  }
+
+  .role-item {
+    padding: 17px 0;
+  }
+
+  .role-item h3 {
+    font-size: 24px;
+  }
+
+  .role-item p {
+    font-size: 13px;
+  }
+
+  /* FAMILY */
+
+  .family-photo {
+    height: 29svh;
+
+    min-height: 200px;
+    max-height: 280px;
+
+    margin-top: 30px;
+  }
+
+  .letter {
+    margin-top: 30px;
+
+    font-size: 16px;
+
+    line-height: 1.95;
+  }
+
+  .letter p {
+    margin-bottom: 14px;
+  }
+
+  .letter .big-letter {
+    margin: 25px 0;
+
+    font-size: 25px;
+  }
+
+  /* FINAL */
+
+  .final-section {
+    padding: 70px 20px calc(60px + env(safe-area-inset-bottom));
+  }
+
+  .graduation-cap {
+    font-size: 55px;
+  }
+
+  .final-text {
+    font-size: 15px;
+  }
+
+  .final-text strong {
+    font-size: 23px;
+  }
+
+  .celebrate-button {
+    font-size: 14px;
+  }
+
+  .final-love {
+    font-size: 25px;
+  }
+}
+
+/* =========================================
+   VERY SMALL PHONE
+========================================= */
+
+@media (max-width: 380px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  h2 {
+    font-size: 32px;
+  }
+
+  .hero h1 {
+    font-size: 37px;
+  }
+
+  .story-copy {
+    font-size: 15px;
+  }
+
+  .main-photo {
+    height: 220px;
+  }
+
+  .family-photo {
+    height: 190px;
+  }
+}
+
+/* =========================================
+   LETTER PAGES
+   한 화면 = 한 메시지
+========================================= */
+
+.letter-page {
+  position: relative;
+
+  min-height: 100svh;
+
+  display: flex;
+  align-items: center;
+
+  padding: 80px 0 calc(70px + env(safe-area-inset-bottom));
+
+  background: var(--cream);
+
+  text-align: center;
+}
+
+.letter-page:nth-of-type(even) {
+  background: #eee7dc;
+}
+
+.short-letter {
+  width: min(650px, 100%);
+
+  margin: 30px auto 0;
+
+  font-family: "Gowun Batang", serif;
+
+  font-size: 21px;
+
+  line-height: 2.15;
+
+  text-align: center;
+}
+
+.short-letter p {
+  margin-bottom: 28px;
+}
+
+.short-letter .big-letter {
+  margin: 40px 0;
+
+  font-size: clamp(30px, 5vw, 44px);
+
+  line-height: 1.7;
+
+  color: #5e554b;
+}
+
+.short-letter .signature {
+  margin-top: 55px;
+
+  font-family: "Gowun Batang", serif;
+
+  font-size: 16px;
+
+  color: #777;
+}
+
+.page-next {
+  position: absolute;
+
+  left: 50%;
+  bottom: 25px;
+
+  transform: translateX(-50%);
+
+  font-size: 20px;
+
+  color: #9a8f80;
+
+  animation: nextArrow 2s infinite;
+}
+
+@keyframes nextArrow {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(8px);
+
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   FOLD LETTER
+========================================= */
+
+@media (min-width: 700px) and (max-width: 1000px) {
+  .short-letter {
+    font-size: 21px;
+
+    line-height: 2.1;
+  }
+
+  .short-letter .big-letter {
+    font-size: 38px;
+  }
+}
+
+/* =========================================
+   PHONE LETTER
+========================================= */
+
+@media (max-width: 699px) {
+  .letter-page {
+    padding: 65px 0 calc(60px + env(safe-area-inset-bottom));
+  }
+
+  .short-letter {
+    margin-top: 25px;
+
+    font-size: 17px;
+
+    line-height: 2.1;
+  }
+
+  .short-letter p {
+    margin-bottom: 22px;
+  }
+
+  .short-letter .big-letter {
+    margin: 30px 0;
+
+    font-size: 27px;
+  }
+}
+
+/* =========================================
+   FAMILY LETTER BUTTON
+========================================= */
+
+.family-description {
+  margin-top: 25px;
+
+  font-size: 16px;
+  line-height: 1.9;
+
+  color: #777;
+
+  word-break: keep-all;
+}
+
+.letter-open-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+
+  min-width: 190px;
+  min-height: 58px;
+
+  margin-top: 30px;
+  padding: 14px 25px;
+
+  border: 1px solid rgba(80, 70, 60, 0.35);
+  border-radius: 100px;
+
+  background: transparent;
+
+  color: var(--brown-dark);
+
+  font-family: "Gowun Batang", serif;
+  font-size: 18px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.letter-open-button:hover {
+  background: var(--brown-dark);
+  color: white;
+
+  transform: translateY(-2px);
+}
+
+.button-arrow {
+  font-family: sans-serif;
+
+  font-size: 20px;
+
+  transition: transform 0.3s ease;
+}
+
+.letter-open-button:hover .button-arrow {
+  transform: translateX(5px);
+}
+
+/* =========================================
+   LETTER MODAL
+========================================= */
+
+.letter-modal {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 9000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s ease;
+}
+
+.letter-modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 어두운 배경 */
+
+.letter-modal-backdrop {
+  position: absolute;
+
+  inset: 0;
+
+  background: rgba(30, 27, 24, 0.72);
+
+  backdrop-filter: blur(7px);
+
+  cursor: pointer;
+}
+
+/* 실제 편지 */
+
+.letter-modal-content {
+  position: relative;
+
+  z-index: 2;
+
+  width: min(680px, 100%);
+  max-height: 88svh;
+
+  overflow-y: auto;
+
+  transform: translateY(30px) scale(0.97);
+
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.letter-modal.active .letter-modal-content {
+  transform: translateY(0) scale(1);
+}
+
+/* 편지 종이 */
+
+.letter-paper {
+  position: relative;
+
+  padding: 55px 60px 65px;
+
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),
+    var(--paper);
+
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
+}
+
+/* 닫기 버튼 */
+
+.letter-close {
+  position: absolute;
+
+  top: 16px;
+  right: 20px;
+
+  z-index: 5;
+
+  width: 44px;
+  height: 44px;
+
+  border: none;
+
+  background: transparent;
+
+  color: #6e675f;
+
+  font-size: 34px;
+  font-weight: 200;
+
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+/* 편지 제목 */
+
+.letter-eyebrow {
+  margin-bottom: 10px;
+
+  font-size: 11px;
+
+  letter-spacing: 0.25em;
+
+  color: #a19585;
+
+  text-align: center;
+}
+
+.letter-paper h2 {
+  font-family: "Gowun Batang", serif;
+
+  font-size: clamp(36px, 5vw, 50px);
+
+  font-weight: 400;
+
+  text-align: center;
+
+  color: #4d473f;
+}
+
+/* 구분선 */
+
+.letter-divider {
+  width: 45px;
+  height: 1px;
+
+  margin: 25px auto 35px;
+
+  background: #b5aa9b;
+}
+
+/* 편지 내용 */
+
+.letter-text {
+  font-family: "Gowun Batang", serif;
+
+  font-size: 18px;
+
+  line-height: 2.05;
+
+  color: #4c4741;
+
+  text-align: center;
+
+  word-break: keep-all;
+}
+
+.letter-text p {
+  margin-bottom: 25px;
+}
+
+.letter-text .letter-emphasis {
+  margin: 35px 0;
+
+  font-size: clamp(25px, 4vw, 35px);
+
+  line-height: 1.7;
+
+  color: #62584d;
+
+  text-align: center;
+}
+
+.letter-signature {
+  margin-top: 45px !important;
+
+  padding-top: 25px;
+
+  border-top: 1px solid rgba(80, 70, 60, 0.15);
+
+  font-size: 15px;
+
+  color: #777;
+
+  text-align: right;
+}
+
+/* =========================================
+   MODAL MOBILE
+========================================= */
+
+@media (max-width: 699px) {
+  .family-description {
+    font-size: 14px;
+  }
+
+  .letter-open-button {
+    min-width: 170px;
+
+    min-height: 54px;
+
+    font-size: 16px;
+  }
+
+  .letter-modal {
+    padding: 15px;
+  }
+
+  .letter-modal-content {
+    max-height: 92svh;
+  }
+
+  .letter-paper {
+    padding: 48px 25px 45px;
+  }
+
+  .letter-close {
+    top: 10px;
+    right: 12px;
+  }
+
+  .letter-text {
+    font-size: 16px;
+
+    line-height: 2;
+
+    text-align: center;
+  }
+
+  .letter-text p {
+    margin-bottom: 20px;
+  }
+
+  .letter-text .letter-emphasis {
+    font-size: 26px;
+
+    margin: 30px 0;
+  }
+}
+
+/* =========================================
+   ♡ CUTE FAMILY DETAIL
+========================================= */
+
+/* 작은 섹션 장식 */
+
+.section-decoration {
+  margin-bottom: 18px;
+
+  font-family: serif;
+  font-size: 18px;
+
+  letter-spacing: 10px;
+
+  color: #b29d82;
+
+  opacity: 0.8;
+}
+
+/* =========================================
+   FAMILY PHOTO STICKER
+========================================= */
+
+.family-photo {
+  position: relative;
+}
+
+.photo-sticker {
+  position: absolute;
+
+  top: 18px;
+  right: 18px;
+
+  z-index: 3;
+
+  padding: 8px 14px;
+
+  background: #f7f0df;
+
+  color: #756858;
+
+  font-size: 11px;
+
+  letter-spacing: 0.12em;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  transform: rotate(4deg);
+
+  transition: transform 0.3s ease;
+}
+
+.family-photo:hover .photo-sticker {
+  transform: rotate(1deg) translateY(-2px);
+}
+
+/* =========================================
+   FAMILY DESCRIPTION
+========================================= */
+
+.family-description {
+  margin-top: 25px;
+
+  font-size: 16px;
+  line-height: 1.9;
+
+  color: #777;
+
+  word-break: keep-all;
+}
+
+/* =========================================
+   LETTER OPEN BUTTON
+========================================= */
+
+.letter-open-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 15px;
+
+  min-width: 210px;
+  min-height: 58px;
+
+  margin-top: 30px;
+
+  padding: 13px 20px;
+
+  border: 1px solid #b9aa97;
+  border-radius: 18px;
+
+  background: #f8f2e8;
+
+  color: #655c52;
+
+  box-shadow: 0 6px 18px rgba(90, 75, 60, 0.08);
+
+  font-family: "Gowun Batang", serif;
+
+  cursor: pointer;
+
+  transform: rotate(-1deg);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+.letter-open-button:hover {
+  transform: rotate(0deg) translateY(-3px);
+
+  box-shadow: 0 10px 25px rgba(90, 75, 60, 0.13);
+
+  background: #fbf6ed;
+}
+
+.letter-button-heart {
+  font-family: serif;
+
+  font-size: 24px;
+
+  color: #b58b83;
+
+  line-height: 1;
+}
+
+.letter-button-text {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  line-height: 1.3;
+}
+
+.letter-button-text strong {
+  font-family: "Gowun Batang", serif;
+
+  font-size: 18px;
+
+  font-weight: 400;
+}
+
+.letter-button-text small {
+  margin-top: 3px;
+
+  font-family: "Noto Sans KR", sans-serif;
+
+  font-size: 10px;
+
+  color: #999;
+}
+
+.button-arrow {
+  margin-left: auto;
+
+  font-family: sans-serif;
+
+  font-size: 20px;
+
+  transition: transform 0.3s ease;
+}
+
+.letter-open-button:hover .button-arrow {
+  transform: translateX(5px);
+}
+
+/* =========================================
+   LETTER PAPER DECORATION
+========================================= */
+
+.letter-top-decoration {
+  margin-bottom: 12px;
+
+  font-size: 18px;
+
+  letter-spacing: 7px;
+
+  color: #b39b7d;
+
+  text-align: center;
+
+  opacity: 0.85;
+}
+
+/* =========================================
+   LETTER PAPER TEXTURE
+========================================= */
+
+.letter-paper {
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(170, 150, 120, 0.08) 0 1px,
+      transparent 1.5px
+    ),
+    var(--paper);
+
+  background-size: 18px 18px;
+}
+
+/* =========================================
+   LETTER CENTER ALIGN
+========================================= */
+
+.letter-text {
+  text-align: center;
+}
+
+.letter-signature {
+  text-align: center !important;
+}
+
+/* =========================================
+   LITTLE FLOATING DECORATIONS
+========================================= */
+
+.floating-decoration {
+  position: absolute;
+
+  z-index: 3;
+
+  color: #c3aa8d;
+
+  pointer-events: none;
+
+  animation: floatDecoration 4s ease-in-out infinite;
+}
+
+.decoration-one {
+  top: 18%;
+  left: 8%;
+
+  font-size: 18px;
+}
+
+.decoration-two {
+  right: 8%;
+  bottom: 20%;
+
+  font-size: 22px;
+
+  animation-delay: 1.5s;
+}
+
+@keyframes floatDecoration {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+
+    opacity: 0.45;
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(8deg);
+
+    opacity: 0.9;
+  }
+}
+
+/* =========================================
+   FINAL MESSAGE
+========================================= */
+
+.final-small-message {
+  margin-top: 15px;
+
+  font-family: "Gowun Batang", serif;
+
+  font-size: 15px;
+
+  line-height: 1.8;
+
+  color: #aaa39a;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 699px) {
+  .photo-sticker {
+    top: 12px;
+    right: 12px;
+
+    padding: 7px 11px;
+
+    font-size: 9px;
+  }
+
+  .family-description {
+    font-size: 14px;
+  }
+
+  .letter-open-button {
+    min-width: 190px;
+
+    min-height: 55px;
+
+    padding: 12px 17px;
+  }
+
+  .letter-button-text strong {
+    font-size: 17px;
+  }
+
+  .letter-button-text small {
+    font-size: 9px;
+  }
+
+  .letter-top-decoration {
+    font-size: 16px;
+
+    letter-spacing: 5px;
+  }
+
+  .letter-text {
+    font-size: 16px;
+
+    line-height: 2;
+
+    text-align: center;
+  }
+
+  .letter-signature {
+    text-align: center !important;
+  }
+
+  .final-small-message {
+    font-size: 14px;
+  }
+}

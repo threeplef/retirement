@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+
+    <title>선생님, 오늘은 선생님의 졸업식입니다.</title>
+
+    <meta
+      name="description"
+      content="아빠의 정년퇴임을 축하하기 위해 가족이 준비한 작은 졸업식"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- =========================================
+     PAGE LOADER
+========================================= -->
+
+    <div class="loader" id="loader">
+      <div class="loader-inner">
+        <span class="loader-line"></span>
+        <p>오늘은 조금 특별한 날입니다.</p>
+      </div>
+    </div>
+
+    <!-- =========================================
+     MUSIC
+========================================= -->
+
+    <button class="music-button" id="musicButton" aria-label="배경 음악 켜기">
+      <span class="music-icon">♪</span>
+      <span class="music-text">MUSIC</span>
+    </button>
+
+    <audio id="bgMusic" loop>
+      <!--
+        원한다면 아래 파일을 넣어서 사용하세요.
+
+        audio/music.mp3
+    -->
+      <source src="audio/music.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- =========================================
+     HERO
+========================================= -->
+
+    <section class="hero">
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <p class="hero-date">2026. 08. 21</p>
+
+        <div class="hero-line"></div>
+
+        <p class="hero-small">LAST DAY AS A TEACHER</p>
+
+        <h1>
+          선생님,<br />
+          오늘은 선생님의<br />
+          <em>졸업식입니다.</em>
+        </h1>
+
+        <p class="hero-description">
+          오랜 시간 수많은 학생들의 졸업을 함께했던 선생님께<br />
+          오늘은 우리가 작은 졸업식을 준비했습니다.
+        </p>
+
+        <button class="enter-button" id="enterButton">
+          <span>졸업식 입장하기</span>
+          <b>↓</b>
+        </button>
+      </div>
+
+      <div class="hero-scroll">
+        <span>SCROLL</span>
+        <i></i>
+      </div>
+    </section>
+
+    <!-- =========================================
+     SECTION 01
+========================================= -->
+
+    <section class="story-section first-story">
+      <div class="container reveal">
+        <p class="section-number">01</p>
+
+        <p class="eyebrow">THE LAST DAY</p>
+
+        <h2>
+          오늘은<br />
+          조금 특별한 출근입니다.
+        </h2>
+
+        <div class="date-display">
+          <span class="date-label"> LAST DAY </span>
+
+          <strong> 2026.08.21 </strong>
+
+          <span> 선생님으로서의 마지막 출근 </span>
+        </div>
+
+        <div class="story-copy">
+          <p>매일 아침 학교로 향했던 발걸음.</p>
+
+          <p>
+            수많은 학생들을 만나고,<br />
+            수업을 하고,<br />
+            웃고, 걱정하고,<br />
+            때로는 함께 고민했던 시간들.
+          </p>
+
+          <p class="emphasis">
+            그 모든 시간이<br />
+            오늘 하나의 긴 이야기가 됩니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+     PHOTO SECTION
+========================================= -->
+
+    <section class="photo-section">
+      <div class="photo-background"></div>
+
+      <div class="photo-caption reveal">
+        <p class="eyebrow">ONE LONG JOURNEY</p>
+
+        <h2>
+          오랜 시간,<br />
+          한 자리를 지켜온 사람.
+        </h2>
+
+        <p>
+          우리가 모든 시간을 기억할 수는 없지만<br />
+          그 시간들이 얼마나 소중했는지는 알고 있습니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================
+     SECTION 02
+========================================= -->
+
+    <section class="story-section gratitude-section">
+      <div class="container reveal">
+        <p class="section-number">02</p>
+
+        <p class="eyebrow">THANK YOU, TEACHER</p>
+
+        <h2>
+          수많은 학생들에게<br />
+          선생님이 되어주셔서<br />
+          감사합니다.
+        </h2>
+
+        <div class="main-photo">
+          <img src="images/dad.jpg" alt="아빠의 사진" />
+
+          <div class="image-fallback">
+            <span>PHOTO</span>
+            <small>dad.jpg를 넣어주세요</small>
+          </div>
+        </div>
+
+        <div class="quote-block">
+          <p>
+            우리가 아빠의 모든 교직생활을<br />
+            다 알 수는 없지만,
+          </p>
+
+          <strong>
+            얼마나 오랫동안<br />
+            열심히 살아왔는지는 알고 있습니다.
+          </strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+     OFFICIAL DOCUMENT
+========================================= -->
+
+    <section class="document-section">
+      <div class="container reveal">
+        <p class="section-number">03</p>
+
+        <p class="eyebrow">OFFICIAL NOTICE</p>
+
+        <h2>
+          이제,<br />
+          새로운 발령을 준비합니다.
+        </h2>
+
+        <div class="official-document">
+          <div class="document-top">
+            <span> 인 사 발 령 </span>
+
+            <small> 2026. 08. 21 </small>
+          </div>
+
+          <div class="document-body">
+            <div class="document-row">
+              <span>성명</span>
+              <strong>민영석</strong>
+            </div>
+
+            <div class="document-row">
+              <span>기존 직위</span>
+              <strong>교사</strong>
+            </div>
+
+            <div class="document-row">
+              <span>업무 종료일</span>
+              <strong>2026.08.21</strong>
+            </div>
+          </div>
+
+          <div class="document-statement">
+            <p>위 사람은</p>
+
+            <strong>
+              2026년 8월 21일부로<br />
+              교사로서의 업무를 종료합니다.
+            </strong>
+
+            <p>그동안 정말 수고 많으셨습니다.</p>
+          </div>
+
+          <div class="retirement-stamp">
+            <span>정년</span>
+            <strong>퇴임</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+     NEW CHAPTER
+========================================= -->
+
+    <section class="new-chapter">
+      <div class="container reveal">
+        <p class="section-number">04</p>
+
+        <p class="eyebrow">NEW CHAPTER</p>
+
+        <h2>
+          그리고 이제,<br />
+          새로운 직책이<br />
+          시작됩니다.
+        </h2>
+
+        <p class="chapter-description">
+          정년퇴임 후 새롭게 발령된 직책을 소개합니다.
+        </p>
+
+        <div class="role-list">
+          <article class="role-item">
+            <span>01</span>
+
+            <div>
+              <h3>아빠</h3>
+              <p>앞으로도 평생 유지되는 가장 중요한 직책</p>
+            </div>
+          </article>
+
+          <article class="role-item">
+            <span>02</span>
+
+            <div>
+              <h3>남편</h3>
+              <p>이제는 조금 더 함께할 수 있는 시간</p>
+            </div>
+          </article>
+
+          <article class="role-item">
+            <span>03</span>
+
+            <div>
+              <h3>여행 동반자</h3>
+              <p>평일에도 떠날 수 있는 새로운 자유</p>
+            </div>
+          </article>
+
+          <article class="role-item">
+            <span>04</span>
+
+            <div>
+              <h3>나를 위한 사람</h3>
+              <p>미뤄두었던 것들을 하나씩 시작할 시간</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+     FAMILY
+========================================= -->
+
+    <!-- =========================================
+     05. FAMILY
+========================================= -->
+
+    <section class="family-section" id="family">
+      <div class="container reveal">
+        <p class="section-number">05</p>
+
+        <p class="eyebrow">FROM YOUR FAMILY</p>
+
+        <h2>
+          학생들에게는 선생님,<br />
+          우리에게는 아빠였습니다.
+        </h2>
+
+        <div class="family-photo">
+          <img src="images/family.jpg" alt="가족 사진" />
+
+          <div class="photo-sticker">OUR FAMILY ♡</div>
+        </div>
+
+        <p class="family-description">
+          오랜 시간 선생님으로 살아온 아빠에게<br />
+          가족이 전하고 싶은 이야기가 있습니다.
+        </p>
+
+        <!-- 편지 열기 버튼 -->
+        <button class="letter-open-button" id="openLetter" type="button">
+          <span class="letter-button-heart">♡</span>
+
+          <span class="letter-button-text">
+            <strong>아빠에게</strong>
+            <small>작은 편지가 있어요</small>
+          </span>
+
+          <span class="button-arrow">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================
+     LETTER MODAL
+========================================= -->
+
+    <div class="letter-modal" id="letterModal" aria-hidden="true">
+      <div class="letter-modal-backdrop"></div>
+
+      <div
+        class="letter-modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="letterTitle"
+      >
+        <div class="floating-decoration decoration-one">✦</div>
+
+        <div class="floating-decoration decoration-two">♡</div>
+        <button
+          class="letter-close"
+          id="closeLetter"
+          type="button"
+          aria-label="편지 닫기"
+        ></button>
+
+        <div class="letter-paper">
+          <div class="letter-top-decoration">✿　♡　✿</div>
+          <!-- <p class="letter-eyebrow">A LETTER TO DAD</p> -->
+
+          <h2 id="letterTitle">아빠에게</h2>
+
+          <div class="letter-divider"></div>
+
+          <div class="letter-text">
+            <p>아빠,</p>
+
+            <p>
+              오랜 시간 동안<br />
+              정말 고생 많았어요.
+            </p>
+
+            <p>
+              매일 학교에 출근하고<br />
+              수많은 학생들을 만나면서<br />
+              선생님으로 살아온 시간이<br />
+              오늘부로 끝난다는 게<br />
+              조금 신기해요.
+            </p>
+
+            <p>
+              우리가 아빠의 모든 하루를<br />
+              다 알지는 못하지만
+            </p>
+
+            <p>
+              가족을 위해서,<br />
+              그리고 학생들을 위해서<br />
+              늘 열심히 살아왔다는 건<br />
+              알고 있어요.
+            </p>
+
+            <p class="letter-emphasis">
+              이제는 조금<br />
+              천천히 살아도 괜찮아요.
+            </p>
+
+            <p>
+              하고 싶었던 것도 하고,<br />
+              가고 싶었던 곳도 가고,<br />
+              맛있는 것도 많이 먹고,<br />
+              가족들과 더 많은 시간을 보내요.
+            </p>
+
+            <p class="letter-emphasis">
+              자랑스러운 우리 아빠,<br />
+              그동안 수고하셨습니다!
+            </p>
+
+            <p class="letter-signature">사랑하는 가족들이</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================
+     FINAL GRADUATION
+========================================= -->
+
+    <section class="final-section">
+      <div class="final-content">
+        <div class="graduation-cap">🎓</div>
+
+        <p class="eyebrow">CONGRATULATIONS</p>
+
+        <h2>
+          선생님,<br />
+          졸업을 축하합니다.
+        </h2>
+
+        <div class="final-line"></div>
+
+        <p class="final-text">오랜 시간 정말 수고 많으셨습니다.</p>
+
+        <p class="final-text">
+          이제는<br />
+          선생님의 시간이 아니라<br />
+          <strong>아빠의 시간</strong>을 시작하세요.
+        </p>
+        <p class="final-small-message">
+          이제부터는 우리와 함께<br />
+          더 천천히, 더 많이 행복해요 ♡
+        </p>
+
+        <button class="celebrate-button" id="celebrateButton">
+          <span>졸업식 마치기</span>
+          <b>✦</b>
+        </button>
+
+        <div class="final-love" id="finalLove">아빠, 사랑해요 💗</div>
+
+        <p class="final-date">2026.08.21</p>
+      </div>
+    </section>
+
+    <!-- =========================================
+     CELEBRATION EFFECT
+========================================= -->
+
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
